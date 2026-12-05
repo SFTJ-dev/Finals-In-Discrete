@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block body %}
+<h1>Part 1 Review</h1>
+<p class="sub">You got {{ score }} / {{ total }} correct.</p>
+{% for q in items %}
+<section class="card {{ 'ok' if q.ok else 'bad' }}">
+  <h2>Question {{ q.n }} <span class="goal">Prove: {{ q.goal }}</span></h2>
+  <table>
+    {% for n, f, j in q.lines %}
+    <tr class="{{ 'missing' if f == '?' }}">
+      <td class="n">{{ n }}.</td><td class="f">{{ f }}</td><td class="prem">{{ j }}</td>
+    </tr>
+    {% endfor %}
+  </table>
+  <p>Your answer:
+    <b class="f">{{ q.mine }}) {{ q.choices[q.mine] if q.mine else 'No answer' }}</b>
+    {{ '✔' if q.ok else '✘' }}</p>
+  {% if not q.ok %}
+  <p>Correct answer: <b class="f">{{ q.answer }}) {{ q.choices[q.answer] }}</b></p>
+  {% endif %}
+</section>
+{% endfor %}
+<a class="btn" href="{{ url_for('result') }}">Back to results</a>
+<a class="btn" href="{{ url_for('retake') }}">Retake exam</a>
+{% endblock %}
