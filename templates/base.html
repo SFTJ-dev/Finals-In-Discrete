@@ -1,0 +1,19 @@
+<!-- base.html: the shared layout; every other page fills in the content block -->
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <!-- makes the page fit phone screens -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Discrete Math Exam</title>
+  <!-- load the css file from the static folder -->
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <!-- white box that holds the page -->
+  <div class="card">
+    <!-- the other pages put their content here -->
+    {% block content %}{% endblock %}
+  </div>
+</body>
+</html>

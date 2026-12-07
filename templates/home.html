@@ -1,0 +1,13 @@
+<!-- home.html: first page, asks for the username -->
+{% extends "base.html" %}
+{% block content %}
+  <h1>Discrete Math Exam</h1>
+  <p>Enter your username to begin.</p>
+  <!-- sends the username to /start using POST -->
+  <form action="/start" method="POST">
+    <!-- text box (required = cannot be empty) -->
+    <input type="text" name="username" placeholder="Username" required>
+    <!-- button that sends the form -->
+    <button type="submit">Start Exam</button>
+  </form>
+{% endblock %}

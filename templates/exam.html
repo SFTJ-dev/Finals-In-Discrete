@@ -1,0 +1,62 @@
+<!-- exam.html: shows Part 1 and Part 2 -->
+{% extends "base.html" %}
+{% block content %}
+  <h1>Discrete Math Exam</h1>
+  <p>Good luck, {{ name }}!</p>
+  <!-- one form for the whole exam, sent to /submit -->
+  <form action="/submit" method="POST">
+
+    <h2>Part 1</h2>
+    <p>Multiple choice: Choose the correct answer for the missing line (?).</p>
+    <!-- repeat for each Part 1 question -->
+    {% for q in part1 %}
+      <!-- remember this question's number so the choices can use it -->
+      {% set qi = loop.index0 %}
+      <div class="question">
+        <h3>{{ loop.index }}.</h3>
+        <!-- <pre> keeps the spaces of the proof; join puts each line on a new row -->
+        <pre>{{ q.proof | join("\n") }}</pre>
+        <!-- repeat for each of the 4 choices -->
+        {% for opt in q.options %}
+          <label class="option">
+            <!-- radio button: same name = only one can be picked -->
+            <input type="radio" name="q{{ qi }}" value="{{ loop.index0 }}">
+            {{ letters[loop.index0] }}. {{ opt }}
+          </label>
+        {% endfor %}
+      </div>
+    {% endfor %}
+
+    <h2>Part 2</h2>
+    <p>Logic proofs: For each line, choose the rule that justifies it.</p>
+    <!-- repeat for each Part 2 problem -->
+    {% for p in part2 %}
+      <!-- remember this problem's number for the dropdown names -->
+      {% set pi = loop.index0 %}
+      <div class="question">
+        <h3>{{ loop.index }}.</h3>
+        <!-- show the premises; the conclusion goes after the last one -->
+        {% for prem in p.premises %}
+          <div class="line">{{ loop.index }}. {{ prem }}{% if loop.last %} &nbsp; / {{ p.conclusion }}{% endif %}</div>
+        {% endfor %}
+        <!-- show each step with a rule dropdown -->
+        {% for s in p.steps %}
+          <div class="line">
+            <!-- line number continues after the premises -->
+            {{ loop.index + p.premises | length }}. {{ s[0] }}
+            <!-- the lines this step uses -->
+            <span class="refs">from {{ s[1] }}</span>
+            <!-- dropdown to choose the rule -->
+            <select name="p{{ pi }}_{{ loop.index0 }}">
+              <option value="">rule?</option>
+              {% for r in rules %}<option value="{{ r }}">{{ r }}</option>{% endfor %}
+            </select>
+          </div>
+        {% endfor %}
+      </div>
+    {% endfor %}
+
+    <!-- sends all answers -->
+    <button type="submit">Submit Exam</button>
+  </form>
+{% endblock %}

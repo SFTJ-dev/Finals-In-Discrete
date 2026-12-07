@@ -1,0 +1,36 @@
+<!-- review.html: shows only the mistakes -->
+{% extends "base.html" %}
+{% block content %}
+  <h1>Review Mistakes</h1>
+
+  <h2>Part 1</h2>
+  <!-- if the list is empty, say so -->
+  {% if mistakes1 | length == 0 %}
+    <p class="right">No mistakes in Part 1!</p>
+  {% endif %}
+  <!-- repeat for each wrong question -->
+  {% for m in mistakes1 %}
+    <div class="question">
+      <h3>{{ m.number }}.</h3>
+      <pre>{{ m.proof | join("\n") }}</pre>
+      <p class="wrong">Your answer: {{ m.mine }}</p>
+      <p class="right">Correct answer: {{ m.right }}</p>
+    </div>
+  {% endfor %}
+
+  <h2>Part 2</h2>
+  {% if mistakes2 | length == 0 %}
+    <p class="right">No mistakes in Part 2!</p>
+  {% endif %}
+  <!-- repeat for each wrong step -->
+  {% for m in mistakes2 %}
+    <div class="question">
+      <h3>Problem {{ m.number }}, line {{ m.line }}: {{ m.formula }}</h3>
+      <p class="wrong">Your rule: {{ m.mine }}</p>
+      <p class="right">Correct rule: {{ m.right }}</p>
+    </div>
+  {% endfor %}
+
+  <a class="btn" href="/exam">Retake exam</a>
+  <a class="btn" href="/result">Back to score</a>
+{% endblock %}

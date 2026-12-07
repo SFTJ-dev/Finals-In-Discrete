@@ -1,0 +1,14 @@
+<!-- result.html: shows the score -->
+{% extends "base.html" %}
+{% block content %}
+  <h1>Results</h1>
+  <p>{{ name }}, here is your score:</p>
+  <!-- scores come from app.py -->
+  <p class="score">Part 1: {{ s1 }} / {{ t1 }}</p>
+  <p class="score">Part 2: {{ s2 }} / {{ t2 }}</p>
+  <p class="score"><b>Total: {{ s1 + s2 }} / {{ t1 + t2 }}</b></p>
+  <!-- links styled like buttons -->
+  <a class="btn" href="/review">Review mistakes</a>
+  <a class="btn" href="/exam">Retake exam</a>
+  <a class="btn" href="/">New user</a>
+{% endblock %}
